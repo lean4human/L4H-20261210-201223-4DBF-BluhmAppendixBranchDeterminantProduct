@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201223-4DBF-BluhmAppendixBranchDeterminantProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does\n\n$$\n\\det\\!\\bigl(C_{6,-}(\\theta)\\bigr)\\,\\det\\!\\bigl(C_{6,+}(\\theta)\\bigr)\\le 0\n$$\n\nhold for every $\\theta\\in[0,\\pi/2]$?\n\nEach branch has $\\operatorname{tr}(C_{6,\\pm}(\\theta))=\\alpha_\\pm(\\theta)(1+\\beta_\\pm(\\theta)^2)\\ge 0$. The inequality would therefore ensure that at each angle at least one of the two matrices is positive semidefinite.",
+          "title": "Bluhm et al.’s determinant product question for the two Appendix A branches",
+          "value": "The bound would allow the same pair of explicit matrix formulas to supply a positive semidefinite sixth matrix throughout the angle range in the appendix."
+        },
+        "zh": {
+          "statement": "对每个 $\\theta\\in[0,\\pi/2]$，是否都有\n\n$$\n\\det\\!\\bigl(C_{6,-}(\\theta)\\bigr)\\,\\det\\!\\bigl(C_{6,+}(\\theta)\\bigr)\\le 0\n$$\n\n成立？\n\n两支矩阵均满足 $\\operatorname{tr}(C_{6,\\pm}(\\theta))=\\alpha_\\pm(\\theta)(1+\\beta_\\pm(\\theta)^2)\\ge 0$。因此，若乘积不等式成立，则每个角度至少有一支矩阵半正定。",
+          "title": "Bluhm 等人关于附录 A 两支矩阵的行列式乘积问题",
+          "value": "若该界成立，则可在附录所用的整个角度区间内，从同一对显式矩阵公式中选出半正定的第六个矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "Appendix A, Remark A.2, first paragraph, second sentence, p. 57. Branch formulas on pp. 54–55.",
+        "path": "README.md",
+        "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita give the two branch formulas and establish the product bound on the upper subinterval in the proof of Theorem A.1. Remark A.2 reports numerical evidence for the bound on the full interval.",
+        "revision": "89ad5cee58a13e02651f9bbb57155271543f60eb",
+        "sha256": "e229d7d3f595cbfc5b7bca16909a772f0c7bbac56d8e77d3474677c7c5ab86cb"
+      },
+      "state": "preparing",
+      "target_digest": "3d4bac60ae9142f630af94acb2ff3588356d8f798beb6c27b533af3eac51e351"
+    }
+  }
 }
