@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints satisfy the closed interval hypothesis. At θ = π/2, β₊ = 1 + √3 and direct substitution gives det(C₆,₊) = 0. The weak bound in the manuscript and Lean allows this value.",
+      "clause": "full-interval-determinant-product",
+      "conclusion": "The proof obligation is the product of the two determinants ≤ 0. It expresses the full-interval inequality observed numerically in the second sentence of Remark A.2.",
+      "definitions": "The two determinant factors use the same angle and matrix definition, with β₋ and β₊ supplied respectively to the matrix constructor.",
+      "dependencies": "Set.Icc carries the closed real interval and Matrix.det gives the determinant of each real 2×2 matrix. The statement depends on the two root definitions through bluhmC6.",
+      "hypotheses": "The only explicit hypothesis on θ is membership in [0, π/2]. Branch definitions already determine both matrices and require no extra hypotheses.",
+      "nonvacuity": "The domain includes θ = 0. On it, sin θ, sin(2θ) and cos θ are nonnegative, cos(2θ) is at least −1, R is at least 306 + 175√3, ζ₃ is at least 15 + 14√3, and the α denominator is at least 6 + 4√3. Both branches are real and their denominators stay positive.",
+      "quantifiers": "The phrase “for every” covers each real θ individually. Lean uses a universal binder over θ with the same closed interval membership condition.",
+      "scope_and_credit": "Remark A.2 of arXiv:2512.17706v1, p. 57, records this product on the full interval as the five authors’ numerical observation. Their proof of Theorem A.1 establishes the branch product bound on [π/8, π/2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same auxiliary formulas apply at θ = 0 and θ = π/2. The lower bounds on the radicand and ζ₃ remain positive at both endpoints.",
+      "clause": "root-expressions-and-constants",
+      "conclusion": "All radicand terms and both square roots agree with p. 55. ζ₁ subtracts 4r and ζ₃ adds 14r+21 while subtracting 6 sin θ.",
+      "definitions": "Lean uses Real.sqrt 3 for r, 12+7r and 54+31r for the two constants, and expands R directly under the second square root in the radical expression.",
+      "dependencies": "The radical is the product of the square root of six and the square root of the radicand. Lean uses real trigonometric functions at θ and at the doubled argument 2θ.",
+      "hypotheses": "On [0, π/2], the three sine and cosine terms with positive coefficients are nonnegative and the remaining cosine is bounded below by −1.",
+      "nonvacuity": "The domain includes θ = 0. On it, sin θ, sin(2θ) and cos θ are nonnegative, cos(2θ) is at least −1, R is at least 306 + 175√3, ζ₃ is at least 15 + 14√3, and the α denominator is at least 6 + 4√3. Both branches are real and their denominators stay positive.",
+      "quantifiers": "The auxiliary expressions take one real angle θ at a time. Their intended use in the theorem is at all angles in the closed source interval.",
+      "scope_and_credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita give these formulas in Appendix A of arXiv:2512.17706v1. The new symbol R abbreviates the printed inner radicand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the two endpoints the same denominators stay positive and the two root expressions are well-defined as real quantities.",
+      "clause": "branch-roots-and-coefficient",
+      "conclusion": "Each matrix uses the root and coefficient for its own branch. The two formulas match the choices on the bottom of p. 54 and the coefficient above them.",
+      "definitions": "Both β definitions divide by ζ₃, subtracting the radical for the minus branch and adding it for the plus branch. The α function is 2/(6+4r+rβ²).",
+      "dependencies": "The root definitions use the three auxiliary quantities from the paper. Lean evaluates the α function at the branch root in bluhmC6.",
+      "hypotheses": "The common ζ₃ denominator is positive over the full closed interval. The denominator in α is positive for any real value of β.",
+      "nonvacuity": "The domain includes θ = 0. On it, sin θ, sin(2θ) and cos θ are nonnegative, cos(2θ) is at least −1, R is at least 306 + 175√3, ζ₃ is at least 15 + 14√3, and the α denominator is at least 6 + 4√3. Both branches are real and their denominators stay positive.",
+      "quantifiers": "At each admissible θ, both root formulas are evaluated. The resulting scalar values serve as the inputs for the same α function.",
+      "scope_and_credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita give these formulas in Appendix A of arXiv:2512.17706v1. The roots were introduced by setting the determinant of the auxiliary matrix C₃ to zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No entry introduces a singularity at the interval endpoints because the only new division uses the nonzero constants two and the square root of three.",
+      "clause": "real-symmetric-matrices",
+      "conclusion": "The displayed matrix becomes C₆,₋ or C₆,₊ through the root substituted for β. The off-diagonal term uses 2/√3−1 in both positions and the lower-right entry uses β squared.",
+      "definitions": "Lean constructs a matrix indexed by Fin 2 on both axes, with identical off-diagonal entries and each entry divided by two. The two cosine signs and diagonal constants agree with p. 55.",
+      "dependencies": "The matrix constructor uses the coefficient and the real sine and cosine terms of the given angle. Equation (47) and Proposition 5.4 supply the underlying matrix identities.",
+      "hypotheses": "The branch coefficient is evaluated at the particular β used in that matrix. The off-diagonal constant uses the positive real square root of three.",
+      "nonvacuity": "Real 2×2 matrices are explicitly defined for both branches, including at θ = 0. All α and β inputs to the entries are finite real numbers.",
+      "quantifiers": "For each real θ in the source interval, each of the two choices of β gives one symmetric matrix with real entries.",
+      "scope_and_credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita give these formulas in Appendix A of arXiv:2512.17706v1. The two explicit C₆ matrices are printed on p. 55.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one determinant vanishes, its symmetric matrix with nonnegative trace is positive semidefinite. The implication therefore covers the equality case.",
+      "clause": "trace-and-positive-semidefinite-consequence",
+      "conclusion": "The trace and determinant criteria then give positive semidefiniteness for at least one branch. The README presents this as a consequence of the stated determinant bound.",
+      "definitions": "Adding the two diagonal entries cancels the cosine terms and the constants. The result is α(1+β²), which is nonnegative since α is positive.",
+      "dependencies": "The trace is obtained directly from the Lean matrix entries. The real eigenvalues of a symmetric 2×2 matrix have sum equal to the trace and product equal to the determinant.",
+      "hypotheses": "Both matrices are real symmetric of size two and have nonnegative trace. When their determinant product is nonpositive, at least one of the determinants is nonnegative.",
+      "nonvacuity": "The trace is strictly positive on each branch since its coefficient and 1+β² are positive. In particular this argument includes both endpoints.",
+      "quantifiers": "The trace identity holds separately for each root and at every angle of the question. The implication yields at least one admissible branch for each angle.",
+      "scope_and_credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita give these formulas in Appendix A of arXiv:2512.17706v1. Page 55 gives the trace identities and p. 57 states the positive semidefiniteness implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c74b5a4236fa58ec9148593eb4fe9409a86ca6efa3a8deffb6a4e46b0f0ccac0",
+  "repository": "lean4human/L4H-20261210-201223-4DBF-BluhmAppendixBranchDeterminantProduct",
+  "reviewer_operation": "site-review-IX3FKBBycpozGtxEmxB5tAifHILiIKfzbMHcuOHVsMQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Completeness follows from retaining both explicit branches at every real angle of the full closed interval and the nonpositive product of their determinants. The first sentence of Remark A.2 poses a separate upper-interval property of the minus branch. The trace and consequent availability of a positive semidefinite branch explain the determinant question in the second sentence. The manuscript and Lean target retain all conditions needed for that question.",
+  "source_digest": "e229d7d3f595cbfc5b7bca16909a772f0c7bbac56d8e77d3474677c7c5ab86cb",
+  "target_id": "proposition"
+}

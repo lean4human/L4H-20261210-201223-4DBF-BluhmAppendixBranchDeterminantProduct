@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does\n\n$$\n\\det\\!\\bigl(C_{6,-}(\\theta)\\bigr)\\,\\det\\!\\bigl(C_{6,+}(\\theta)\\bigr)\\le 0\n$$\n\nhold for every $\\theta\\in[0,\\pi/2]$?",
+      "id": "full-interval-determinant-product",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ θ ∈ Set.Icc (0 : ℝ) (Real.pi / 2),\n    (bluhmC6 θ (bluhmC6BetaMinus θ)).det * (bluhmC6 θ (bluhmC6BetaPlus θ)).det ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $r=\\sqrt{3}$, $\\eta_1=12+7r$, and $\\eta_2=54+31r$. For $\\theta\\in[0,\\pi/2]$, define\n\n$$\n\\begin{aligned}\nR(\\theta)&=8\\eta_1\\sin\\theta+6\\eta_1\\sin(2\\theta)+6\\eta_2\\cos\\theta\\\\\n&\\quad+6(2+r)\\cos(2\\theta)+181r+318,\\\\\n\\zeta_1(\\theta)&=12(2+r)\\sin\\theta-4r,\\\\\n\\zeta_2(\\theta)&=\\sqrt{6}\\sqrt{R(\\theta)},\\\\\n\\zeta_3(\\theta)&=-6\\sin\\theta+12(2+r)\\cos\\theta+14r+21,\\\\",
+      "id": "root-expressions-and-constants",
+      "lean_fragment": "noncomputable def bluhmC6Zeta1 (θ : ℝ) : ℝ :=\n  12 * (2 + Real.sqrt 3) * Real.sin θ - 4 * Real.sqrt 3\n\n/-- The radical term in the two branch numerators. -/\nnoncomputable def bluhmC6Zeta2 (θ : ℝ) : ℝ :=\n  let r := Real.sqrt 3\n  let η1 := 12 + 7 * r\n  let η2 := 54 + 31 * r\n  Real.sqrt 6 * Real.sqrt\n    (8 * η1 * Real.sin θ + 6 * η1 * Real.sin (2 * θ) + 6 * η2 * Real.cos θ +\n      6 * (2 + r) * Real.cos (2 * θ) + 181 * r + 318)\n\n/-- The common denominator of the two branches. -/\nnoncomputable def bluhmC6Zeta3 (θ : ℝ) : ℝ :=\n  -6 * Real.sin θ + 12 * (2 + Real.sqrt 3) * Real.cos θ + 14 * Real.sqrt 3 + 21",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_\\pm(\\theta)&=\\frac{\\zeta_1(\\theta)\\pm\\zeta_2(\\theta)}{\\zeta_3(\\theta)},\\\\\n\\alpha_\\pm(\\theta)&=\\frac{2}{6+4r+r\\beta_\\pm(\\theta)^2}.",
+      "id": "branch-roots-and-coefficient",
+      "lean_fragment": "noncomputable def bluhmC6BetaMinus (θ : ℝ) : ℝ :=\n  (bluhmC6Zeta1 θ - bluhmC6Zeta2 θ) / bluhmC6Zeta3 θ\n\nnoncomputable def bluhmC6BetaPlus (θ : ℝ) : ℝ :=\n  (bluhmC6Zeta1 θ + bluhmC6Zeta2 θ) / bluhmC6Zeta3 θ\n\n/-- The coefficient α on p. 54, evaluated at the chosen β. -/\nnoncomputable def bluhmC6Alpha (β : ℝ) : ℝ :=\n  2 / (6 + 4 * Real.sqrt 3 + Real.sqrt 3 * β ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At the same angle, write $\\alpha_\\pm=\\alpha_\\pm(\\theta)$ and $\\beta_\\pm=\\beta_\\pm(\\theta)$. The two real symmetric matrices are given by\n\n$$\nC_{6,\\pm}(\\theta)=\\frac12\n\\begin{pmatrix}\n-\\cos\\theta+2\\alpha_\\pm+1 & -\\sin\\theta+2\\alpha_\\pm\\beta_\\pm+2/r-1\\\\\n-\\sin\\theta+2\\alpha_\\pm\\beta_\\pm+2/r-1 & \\cos\\theta+2\\alpha_\\pm\\beta_\\pm^2-1\n\\end{pmatrix}.\n$$",
+      "id": "real-symmetric-matrices",
+      "lean_fragment": "noncomputable def bluhmC6 (θ β : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  let α := bluhmC6Alpha β\n  let topLeft := (-Real.cos θ + 2 * α + 1) / 2\n  let offDiagonal := (-Real.sin θ + 2 * α * β + 2 / Real.sqrt 3 - 1) / 2\n  let bottomRight := (Real.cos θ + 2 * α * β ^ 2 - 1) / 2\n  Matrix.of ![![topLeft, offDiagonal], ![offDiagonal, bottomRight]]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each branch has $\\operatorname{tr}(C_{6,\\pm}(\\theta))=\\alpha_\\pm(\\theta)(1+\\beta_\\pm(\\theta)^2)\\ge 0$. The inequality would therefore ensure that at each angle at least one of the two matrices is positive semidefinite.",
+      "id": "trace-and-positive-semidefinite-consequence",
+      "lean_fragment": "noncomputable def bluhmC6Alpha (β : ℝ) : ℝ :=\n  2 / (6 + 4 * Real.sqrt 3 + Real.sqrt 3 * β ^ 2)\n\n/-- The real symmetric matrix on p. 55, with β specifying the branch. -/\nnoncomputable def bluhmC6 (θ β : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  let α := bluhmC6Alpha β\n  let topLeft := (-Real.cos θ + 2 * α + 1) / 2\n  let offDiagonal := (-Real.sin θ + 2 * α * β + 2 / Real.sqrt 3 - 1) / 2\n  let bottomRight := (Real.cos θ + 2 * α * β ^ 2 - 1) / 2\n  Matrix.of ![![topLeft, offDiagonal], ![offDiagonal, bottomRight]]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89ad5cee58a13e02651f9bbb57155271543f60eb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the nonpositive product for the two specified real symmetric matrices at every angle of the full interval. A positive semidefinite branch would then be available at each angle because both traces are nonnegative.",
+      "credit": "Remark A.2 of arXiv:2512.17706v1, p. 57, records this product on the full interval as the five authors’ numerical observation. Their proof of Theorem A.1 establishes the branch product bound on the closed interval from one eighth of pi to one half of pi. The authors define the branch roots and matrices on pp. 54–55.",
+      "motivation": "The proof of Theorem A.1 uses two explicit candidates for the sixth matrix on the upper part of the angle interval. In Remark A.2 the authors report numerical evidence that the same determinant product bound holds over the full closed interval.",
+      "statement": "Does\n\n$$\n\\det\\!\\bigl(C_{6,-}(\\theta)\\bigr)\\,\\det\\!\\bigl(C_{6,+}(\\theta)\\bigr)\\le 0\n$$\n\nhold for every $\\theta\\in[0,\\pi/2]$?\n\nEach branch has $\\operatorname{tr}(C_{6,\\pm}(\\theta))=\\alpha_\\pm(\\theta)(1+\\beta_\\pm(\\theta)^2)\\ge 0$. The inequality would therefore ensure that at each angle at least one of the two matrices is positive semidefinite.",
+      "title": "Bluhm et al.’s determinant product question for the two Appendix A branches"
+    },
+    "zh": {
+      "contribution": "冻结目标要求在整段闭区间内，每个角度对应的两支实对称矩阵的行列式乘积均不大于零。两支的迹均非负，因此该界可推出每个角度至少存在一支半正定矩阵。",
+      "credit": "原问题和分支构造均出自 Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 和 Ion Nechita 的 arXiv:2512.17706v1。分支公式见第 54 至 55 页，整段区间的数值观察见第 57 页注 A.2。",
+      "motivation": "定理 A.1 的证明在角度区间上段构造第六个矩阵的两个显式分支。注 A.2 根据数值观察提出整段闭区间上的行列式乘积符号问题。",
+      "statement": "对每个 $\\theta\\in[0,\\pi/2]$，是否都有\n\n$$\n\\det\\!\\bigl(C_{6,-}(\\theta)\\bigr)\\,\\det\\!\\bigl(C_{6,+}(\\theta)\\bigr)\\le 0\n$$\n\n成立？\n\n两支矩阵均满足 $\\operatorname{tr}(C_{6,\\pm}(\\theta))=\\alpha_\\pm(\\theta)(1+\\beta_\\pm(\\theta)^2)\\ge 0$。因此，若乘积不等式成立，则每个角度至少有一支矩阵半正定。",
+      "title": "Bluhm 等人关于附录 A 两支矩阵的行列式乘积问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201223-4DBF-BluhmAppendixBranchDeterminantProduct",
+  "review_scope": {
+    "boundary_cases": "Both endpoints satisfy the closed interval hypothesis. At θ = π/2, β₊ = 1 + √3 and direct substitution gives det(C₆,₊) = 0. The weak bound in the manuscript and Lean allows this value.",
+    "correspondence": {
+      "conclusion": "For every such angle the product of the minus and plus determinants is at most zero. Their nonnegative traces yield the positive semidefiniteness consequence in the paper.",
+      "correspondence": "The manuscript supplies the same real matrices as the paper, with the same sign on each root and with α evaluated at that root. Lean makes the interval membership explicit and uses Matrix.det on both.",
+      "definitions": "The root expressions and the coefficient are on pp. 54–55 and the two real symmetric matrices are printed on p. 55. The manuscript splits the radicand into its own abbreviation R.",
+      "hypotheses": "The angle is real and lies in the inclusive interval from zero to π/2. All parameters of the branches are specified by the appendix formulas.",
+      "reviewer": "site-review-IX3FKBBycpozGtxEmxB5tAifHILiIKfzbMHcuOHVsMQ",
+      "scope": "This is the full-interval product observation. Remark A.2 separately states the minus-only positive semidefiniteness observation on [π/8, π/2], and Appendix A.1 concerns an alternative tuple.",
+      "source_statement": "The second sentence of the first paragraph of Remark A.2 on p. 57 observes numerically a nonpositive product of the two branch determinants over the entire closed interval."
+    },
+    "dependencies": "The target uses Mathlib real square roots, sine, cosine, the closed order interval and the real determinant. The matrix entries and their trace identity follow from the explicit formulas in the source.",
+    "domains": "Use real angles, real coefficients and matrices indexed by Fin 2 in both dimensions. Restrict the claim to the closed angle interval in the source.",
+    "nonvacuity": "The domain includes θ = 0. On it, sin θ, sin(2θ) and cos θ are nonnegative, cos(2θ) is at least −1, R is at least 306 + 175√3, ζ₃ is at least 15 + 14√3, and the α denominator is at least 6 + 4√3. Both branches are real and their denominators stay positive.",
+    "preparer": "site-publication-89ad5cee58a13e02651f9bbb57155271543f60eb",
+    "reviewer": "site-review-IX3FKBBycpozGtxEmxB5tAifHILiIKfzbMHcuOHVsMQ",
+    "source_sha256": "e229d7d3f595cbfc5b7bca16909a772f0c7bbac56d8e77d3474677c7c5ab86cb",
+    "target_digest": "3d4bac60ae9142f630af94acb2ff3588356d8f798beb6c27b533af3eac51e351"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "Appendix A, Remark A.2, first paragraph, second sentence, p. 57. Branch formulas on pp. 54–55.",
+    "path": "README.md",
+    "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita give the two branch formulas and establish the product bound on the upper subinterval in the proof of Theorem A.1. Remark A.2 reports numerical evidence for the bound on the full interval.",
+    "revision": "89ad5cee58a13e02651f9bbb57155271543f60eb",
+    "sha256": "e229d7d3f595cbfc5b7bca16909a772f0c7bbac56d8e77d3474677c7c5ab86cb"
+  },
+  "source_digest": "e229d7d3f595cbfc5b7bca16909a772f0c7bbac56d8e77d3474677c7c5ab86cb",
+  "sources": {
+    "README.md": {
+      "sha256": "e229d7d3f595cbfc5b7bca16909a772f0c7bbac56d8e77d3474677c7c5ab86cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The first numerator term in the two branches on pp. 54–55. -/\nnoncomputable def bluhmC6Zeta1 (θ : ℝ) : ℝ :=\n  12 * (2 + Real.sqrt 3) * Real.sin θ - 4 * Real.sqrt 3\n\n/-- The radical term in the two branch numerators. -/\nnoncomputable def bluhmC6Zeta2 (θ : ℝ) : ℝ :=\n  let r := Real.sqrt 3\n  let η1 := 12 + 7 * r\n  let η2 := 54 + 31 * r\n  Real.sqrt 6 * Real.sqrt\n    (8 * η1 * Real.sin θ + 6 * η1 * Real.sin (2 * θ) + 6 * η2 * Real.cos θ +\n      6 * (2 + r) * Real.cos (2 * θ) + 181 * r + 318)\n\n/-- The common denominator of the two branches. -/\nnoncomputable def bluhmC6Zeta3 (θ : ℝ) : ℝ :=\n  -6 * Real.sin θ + 12 * (2 + Real.sqrt 3) * Real.cos θ + 14 * Real.sqrt 3 + 21\n\nnoncomputable def bluhmC6BetaMinus (θ : ℝ) : ℝ :=\n  (bluhmC6Zeta1 θ - bluhmC6Zeta2 θ) / bluhmC6Zeta3 θ\n\nnoncomputable def bluhmC6BetaPlus (θ : ℝ) : ℝ :=\n  (bluhmC6Zeta1 θ + bluhmC6Zeta2 θ) / bluhmC6Zeta3 θ\n\n/-- The coefficient α on p. 54, evaluated at the chosen β. -/\nnoncomputable def bluhmC6Alpha (β : ℝ) : ℝ :=\n  2 / (6 + 4 * Real.sqrt 3 + Real.sqrt 3 * β ^ 2)\n\n/-- The real symmetric matrix on p. 55, with β specifying the branch. -/\nnoncomputable def bluhmC6 (θ β : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=\n  let α := bluhmC6Alpha β\n  let topLeft := (-Real.cos θ + 2 * α + 1) / 2\n  let offDiagonal := (-Real.sin θ + 2 * α * β + 2 / Real.sqrt 3 - 1) / 2\n  let bottomRight := (Real.cos θ + 2 * α * β ^ 2 - 1) / 2\n  Matrix.of ![![topLeft, offDiagonal], ![offDiagonal, bottomRight]]\n\n/-- Bluhm, Evert, Klep, Magron and Nechita, Remark A.2, second observation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ θ ∈ Set.Icc (0 : ℝ) (Real.pi / 2),\n    (bluhmC6 θ (bluhmC6BetaMinus θ)).det * (bluhmC6 θ (bluhmC6BetaPlus θ)).det ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "3d4bac60ae9142f630af94acb2ff3588356d8f798beb6c27b533af3eac51e351"
+  },
+  "target_id": "proposition"
+}
